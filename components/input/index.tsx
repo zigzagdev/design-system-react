@@ -433,6 +433,11 @@ const Input = forwardRef<HTMLDivElement, InputProps>(
 			lastStepEventRef.current = null;
 		}, []);
 
+		// A held counter button reschedules itself until mouseup, mouseleave or
+		// keyup. Clear the pending step when the Input unmounts, or it keeps
+		// calling `onChange` with no field on screen.
+		useEffect(() => stopStepping, [stopStepping]);
+
 		const performStep = useCallback(
 			(
 				direction: typeof INCREMENT | typeof DECREMENT,
