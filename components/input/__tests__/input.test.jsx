@@ -481,6 +481,32 @@ describe('SLDSInput', () => {
 			}
 		});
 
+		it('stops stepping when it unmounts while a button is held', () => {
+			vi.useFakeTimers();
+			try {
+				const onChange = vi.fn();
+				const { container, unmount } = renderInput({
+					onChange,
+					value: 0,
+					variant: 'counter',
+				});
+				const increment = container.querySelector(
+					'.slds-input__button_increment'
+				);
+
+				fireEvent.mouseDown(increment);
+				expect(onChange).toHaveBeenCalledTimes(1);
+
+				unmount();
+				vi.advanceTimersByTime(2000);
+
+				expect(onChange).toHaveBeenCalledTimes(1);
+				expect(vi.getTimerCount()).toBe(0);
+			} finally {
+				vi.useRealTimers();
+			}
+		});
+
 		it('disables the increment button once the parent sets `value` to maxValue', () => {
 			const ControlledCounter = () => {
 				const [value, setValue] = useState('0');
