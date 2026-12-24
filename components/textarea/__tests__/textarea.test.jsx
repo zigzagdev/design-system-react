@@ -328,6 +328,48 @@ describe('SLDS TEXTAREA', () => {
 			);
 		});
 
+		it('keeps the consumer `aria-describedby` and gives the error its own id', () => {
+			const { container } = render(
+				<>
+					<p id="hint">Max 200 chars</p>
+					<Textarea
+						aria-describedby="hint"
+						hasError
+						labels={{ label: 'Textarea Label', error: 'Error Message' }}
+					/>
+				</>
+			);
+
+			const error = container.querySelector('.slds-form-element__help');
+			expect(error.id).not.toBe('hint');
+			expect(container.querySelectorAll('[id="hint"]')).toHaveLength(1);
+			expect(container.querySelector('textarea')).toHaveAttribute(
+				'aria-describedby',
+				`hint ${error.id}`
+			);
+		});
+
+		it('sets `aria-invalid` only while there is an error', () => {
+			const { container, rerender } = render(
+				<Textarea
+					aria-describedby="hint"
+					hasError
+					labels={{ label: 'Textarea Label', error: 'Error Message' }}
+				/>
+			);
+			const textarea = container.querySelector('textarea');
+			expect(textarea).toHaveAttribute('aria-invalid', 'true');
+
+			rerender(
+				<Textarea
+					aria-describedby="hint"
+					labels={{ label: 'Textarea Label', error: 'Error Message' }}
+				/>
+			);
+			expect(textarea).not.toHaveAttribute('aria-invalid');
+			expect(textarea).toHaveAttribute('aria-describedby', 'hint');
+		});
+
 		it('still accepts the deprecated label and errorText props and warns', () => {
 			const consoleError = vi
 				.spyOn(console, 'error')
