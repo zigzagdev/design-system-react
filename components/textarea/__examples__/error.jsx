@@ -16,7 +16,6 @@ class Example extends React.Component {
 		return (
 			<IconSettings iconPath="/assets/icons">
 				<Textarea
-					aria-describedby="error-1"
 					id="text-area-error"
 					hasError
 					labels={{ label: 'Textarea Label', error: 'This field is required' }}

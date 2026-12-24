@@ -10678,8 +10678,8 @@ exports[`Story HTML snapshots > Textarea > DocSiteDisabled 1`] = `
 exports[`Story HTML snapshots > Textarea > DocSiteError 1`] = `
 "<div class="slds-p-around_medium">
   <div class="slds-form-element slds-has-error"><label class="slds-form-element__label" for="text-area-error"><abbr class="slds-required" title="required">*</abbr>Textarea Label</label>
-    <div class="slds-form-element__control"><textarea aria-describedby="error-1" name="required-textarea-error" placeholder="Placeholder Text" class="slds-textarea" id="text-area-error" required=""></textarea></div>
-    <div id="error-1" class="slds-form-element__help">This field is required</div>
+    <div class="slds-form-element__control"><textarea name="required-textarea-error" placeholder="Placeholder Text" class="slds-textarea" id="text-area-error" required="" aria-describedby="_R_0H1_" aria-invalid="true"></textarea></div>
+    <div id="_R_0H1_" class="slds-form-element__help">This field is required</div>
   </div>
 </div>"
 `;
@@ -10703,7 +10703,7 @@ exports[`Story HTML snapshots > Textarea > Standard 1`] = `
 exports[`Story HTML snapshots > Textarea > WithError 1`] = `
 "<div class="slds-p-around_medium">
   <div class="slds-form-element slds-has-error"><label class="slds-form-element__label" for="textarea-error"><abbr class="slds-required" title="required">*</abbr>Textarea with Error</label>
-    <div class="slds-form-element__control"><textarea name="error-textarea" placeholder="Please fix this error" class="slds-textarea" id="textarea-error" required="" aria-describedby="_R_0H1_"></textarea></div>
+    <div class="slds-form-element__control"><textarea name="error-textarea" placeholder="Please fix this error" class="slds-textarea" id="textarea-error" required="" aria-describedby="_R_0H1_" aria-invalid="true"></textarea></div>
     <div id="_R_0H1_" class="slds-form-element__help">This field is required and cannot be empty.</div>
   </div>
 </div>"

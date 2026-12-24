@@ -134,7 +134,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 		const generatedErrorId = useId();
 
 		const getId = () => propId || generatedId;
-		const getErrorId = () => restProps['aria-describedby'] || generatedErrorId;
+		// The error always gets its own id, so the consumer's description id is never reused
+		const errorId = generatedErrorId;
 
 		const ariaProps = getAriaProps(restProps);
 
@@ -147,6 +148,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 		// `errorText` is deprecated: it sets both the error state and the message
 		const hasError = hasErrorProp ?? !!errorText;
 		const errorMessage = hasError ? (labels?.error ?? errorText) : undefined;
+		const describedby =
+			[restProps['aria-describedby'], errorMessage ? errorId : undefined]
+				.filter(Boolean)
+				.join(' ') || undefined;
 
 		useEffect(() => {
 			checkProps(
@@ -200,13 +205,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 						onKeyPress={onKeyPress}
 						ref={ref}
 						required={required}
-						aria-describedby={
-							errorMessage ? getErrorId() : restProps['aria-describedby']
-						}
+						aria-describedby={describedby}
+						aria-invalid={errorMessage ? true : restProps['aria-invalid']}
 					/>
 				</div>
 				{errorMessage && (
-					<div id={getErrorId()} className="slds-form-element__help">
+					<div id={errorId} className="slds-form-element__help">
 						{errorMessage}
 					</div>
 				)}
