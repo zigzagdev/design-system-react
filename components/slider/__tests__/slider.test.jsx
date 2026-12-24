@@ -490,6 +490,26 @@ describe('SLDSSlider', () => {
 			const errorId = error.getAttribute('id');
 			expect(sliderDescribedBy).toBe(errorId);
 		});
+
+		it('sets `aria-invalid` only while there is an error', () => {
+			const { container, rerender } = render(
+				<Slider
+					hasError
+					labels={{ label: 'Slider Label', error: 'Error Message' }}
+					onChange={() => {}}
+				/>
+			);
+			const slider = container.querySelector('input');
+			expect(slider).toHaveAttribute('aria-invalid', 'true');
+
+			rerender(
+				<Slider
+					labels={{ label: 'Slider Label', error: 'Error Message' }}
+					onChange={() => {}}
+				/>
+			);
+			expect(slider).not.toHaveAttribute('aria-invalid');
+		});
 	});
 
 	describe('Vertical slider', () => {
