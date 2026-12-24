@@ -205,6 +205,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>((props, ref) => {
 	if (describedBy) {
 		ariaProps['aria-describedby'] = describedBy;
 	}
+	if (errorMessage) {
+		ariaProps['aria-invalid'] = true;
+	}
 
 	const handleChange = useCallback(
 		(event: ChangeEvent<HTMLInputElement>) => {
